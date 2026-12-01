@@ -45,7 +45,7 @@ export const Navbar: React.FC<Props> = ({
           <button
             onClick={() => setActiveTab('home')}
             className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0 text-left cursor-pointer group"
-            title="Accueil Dermesthetic Pro"
+            title={t.nav.homeTooltip}
           >
             <div className="w-7 h-7 sm:w-11 sm:h-11 rounded-lg sm:rounded-2xl bg-gradient-to-br from-rose-950 via-rose-900 to-stone-900 text-rose-200 flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
               <Sparkles className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-rose-300" />
@@ -78,7 +78,7 @@ export const Navbar: React.FC<Props> = ({
               }`}
             >
               <Home className="w-3.5 h-3.5 text-rose-700" />
-              Accueil
+              {t.nav.home}
             </button>
             <button
               onClick={() => setActiveTab('scanner')}
@@ -138,7 +138,7 @@ export const Navbar: React.FC<Props> = ({
             {/* Monthly Subscription / Plans Button ("Onglet 29€") */}
             <button
               onClick={onOpenSubscription}
-              title="Abonnements & Forfaits mensuels cabine"
+              title={t.nav.subscriptionTooltip}
               className="flex items-center gap-1 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-rose-950 to-stone-900 hover:from-rose-900 hover:to-stone-800 text-white text-[10.5px] sm:text-xs font-semibold shadow-2xs transition-all cursor-pointer group shrink-0"
             >
               <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-300 group-hover:scale-110 transition-transform" />
@@ -178,7 +178,7 @@ export const Navbar: React.FC<Props> = ({
               >
                 <LogIn className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-300" />
                 <span>
-                  Inscription
+                  {t.nav.registerShort}
                 </span>
               </button>
             )}
@@ -196,7 +196,7 @@ export const Navbar: React.FC<Props> = ({
             }`}
           >
             <Home className="w-3.5 h-3.5" />
-            <span>Accueil</span>
+            <span>{t.nav.home}</span>
           </button>
           <button
             onClick={() => setActiveTab('scanner')}
@@ -249,7 +249,7 @@ export const Navbar: React.FC<Props> = ({
             className="px-2.5 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer bg-gradient-to-r from-amber-50 to-rose-50 hover:from-amber-100 hover:to-rose-100 text-rose-950 border border-rose-200/80 shrink-0"
           >
             <Crown className="w-3.5 h-3.5 text-rose-800" />
-            <span>29€ / mois</span>
+            <span>{t.nav.perMonthShort}</span>
           </button>
 
           <button
@@ -257,7 +257,7 @@ export const Navbar: React.FC<Props> = ({
             className="px-2.5 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap flex items-center gap-1 transition-all cursor-pointer bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200 shrink-0"
           >
             <LogIn className="w-3.5 h-3.5 text-stone-700" />
-            <span>{currentUser ? 'Mon Profil' : 'Inscription'}</span>
+            <span>{currentUser ? t.nav.myProfile : t.nav.registerShort}</span>
           </button>
         </div>
       </div>

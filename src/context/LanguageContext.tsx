@@ -12,10 +12,12 @@ interface LanguageContextType {
 
 const STORAGE_LANG_KEY = 'dermesthetic_language_v1';
 
+const SUPPORTED_CODES: SupportedLanguage[] = ['fr', 'en', 'es', 'it', 'de', 'pt', 'no', 'nl', 'sv', 'da'];
+
 const getInitialLanguage = (): SupportedLanguage => {
   try {
     const saved = localStorage.getItem(STORAGE_LANG_KEY);
-    if (saved && (saved === 'fr' || saved === 'en' || saved === 'es' || saved === 'it' || saved === 'de' || saved === 'pt' || saved === 'no')) {
+    if (saved && SUPPORTED_CODES.includes(saved as SupportedLanguage)) {
       return saved as SupportedLanguage;
     }
 
@@ -26,6 +28,9 @@ const getInitialLanguage = (): SupportedLanguage => {
     if (browserLang.startsWith('it')) return 'it';
     if (browserLang.startsWith('de')) return 'de';
     if (browserLang.startsWith('pt')) return 'pt';
+    if (browserLang.startsWith('nl')) return 'nl';
+    if (browserLang.startsWith('sv')) return 'sv';
+    if (browserLang.startsWith('da')) return 'da';
     if (browserLang.startsWith('no') || browserLang.startsWith('nb') || browserLang.startsWith('nn')) return 'no';
     return 'fr';
   } catch {

@@ -364,6 +364,9 @@ app.post('/api/gemini/skin-analysis', async (req, res) => {
       de: 'Verfasse ALLE Analysen, Protokolle, Behandlungsschritte, Heimpflege-Verschreibungen und Ratschläge auf professionellem DEUTSCH.',
       pt: 'Redija OBRIGATORIAMENTE todas as análises, protocolos de cabine, prescrição de cuidados e conselhos em PORTUGUÊS profissional.',
       no: 'Skriv OBLIGATORISK alle sammendrag, titler, salongprotokoller, behandlingstrinn, hjemmeprogrammer og faglige råd på profesjonelt og presist NORSK.',
+      nl: 'Schrijf VERPLICHT alle samenvattingen, titels, salonprotocollen, behandelstappen, thuisvoorschriften en professioneel advies in verzorgd NEDERLANDS.',
+      sv: 'Skriv OBLIGATORISKT alla sammanfattningar, titlar, salongsprotokoll, behandlingssteg, hemvårdsprogram och professionella råd på korrekt SVENSKA.',
+      da: 'Skriv OBLIGATORISK alle resuméer, titler, klinikprotokoller, behandlingstrin, hjemmeplejeplaner og faglige råd på professionelt DANSK.',
     };
     const langRule = langInstructions[language] || langInstructions.fr;
 
@@ -471,6 +474,9 @@ app.post('/api/gemini/product-analysis', async (req, res) => {
       de: 'Verfasse ALLE Zusammenfassungen, toxikologischen Erklärungen, Gefahren, das Expertenurteil und Bewertungen auf DEUTSCH.',
       pt: 'Redija OBRIGATORIAMENTE o resumo, as explicações toxicológicas, o parecer profissional e as avaliações em PORTUGUÊS.',
       no: 'Skriv OBLIGATORISK sammendraget, toksikologiske forklaringer, farevurderinger, faglig vurdering og anmeldelser på NORSK.',
+      nl: 'Schrijf VERPLICHT de samenvatting, toxicologische uitleg, gevaar-analyses, het deskundig oordeel en de beoordelingen in het NEDERLANDS.',
+      sv: 'Skriv OBLIGATORISKT sammanfattningen, toxikologiska förklaringar, riskbedömningar, expertutlåtandet och recensioner på SVENSKA.',
+      da: 'Skriv OBLIGATORISK resuméet, toksikologiske forklaringer, risikovurderinger, faglig vurdering og anmeldelser på DANSK.',
     };
     const langRule = langInstructions[language] || langInstructions.fr;
 

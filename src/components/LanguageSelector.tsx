@@ -14,7 +14,7 @@ export const LanguageSelector: React.FC<Props> = ({
   className = '',
   showLabel = true,
 }) => {
-  const { currentLanguage, setLanguage, currentLanguageInfo, languages } = useLanguage();
+  const { currentLanguage, setLanguage, currentLanguageInfo, languages, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -71,7 +71,7 @@ export const LanguageSelector: React.FC<Props> = ({
         className={getTriggerClass()}
         aria-haspopup="true"
         aria-expanded={isOpen}
-        title={`Changer de langue (actuel : ${currentLanguageInfo.nativeName})`}
+        title={`${t.common.selectLanguage} (${currentLanguageInfo.nativeName})`}
       >
         <span className="text-sm sm:text-base leading-none select-none" aria-hidden="true">
           {currentLanguageInfo.flag}
@@ -105,14 +105,14 @@ export const LanguageSelector: React.FC<Props> = ({
           <div className="px-3.5 py-2 border-b border-stone-100 flex items-center justify-between text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
             <span className="flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 text-rose-700" />
-              Langue / Language
+              {t.common.selectLanguage}
             </span>
-            <span className="text-[10px] lowercase text-stone-400 font-normal">
-              {languages.length} disponibles
+            <span className="text-[10px] font-medium text-stone-400">
+              {languages.length}
             </span>
           </div>
 
-          <div className="p-1 space-y-0.5">
+          <div className="p-1 space-y-0.5 max-h-80 overflow-y-auto">
             {languages.map((lang) => {
               const isSelected = lang.code === currentLanguage;
               return (

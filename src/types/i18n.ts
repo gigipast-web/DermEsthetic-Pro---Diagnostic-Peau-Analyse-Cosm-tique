@@ -1,4 +1,14 @@
-export type SupportedLanguage = 'fr' | 'en' | 'es' | 'it' | 'de' | 'pt' | 'no';
+export type SupportedLanguage =
+  | 'fr'
+  | 'en'
+  | 'es'
+  | 'it'
+  | 'de'
+  | 'pt'
+  | 'no'
+  | 'nl'
+  | 'sv'
+  | 'da';
 
 export interface LanguageInfo {
   code: SupportedLanguage;
@@ -52,10 +62,31 @@ export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
     countryCode: 'PT',
   },
   {
+    code: 'nl',
+    name: 'Néerlandais',
+    nativeName: 'Nederlands',
+    flag: '🇳🇱',
+    countryCode: 'NL',
+  },
+  {
     code: 'no',
     name: 'Norvégien',
     nativeName: 'Norsk',
     flag: '🇳🇴',
     countryCode: 'NO',
+  },
+  {
+    code: 'sv',
+    name: 'Suédois',
+    nativeName: 'Svenska',
+    flag: '🇸🇪',
+    countryCode: 'SE',
+  },
+  {
+    code: 'da',
+    name: 'Danois',
+    nativeName: 'Dansk',
+    flag: '🇩🇰',
+    countryCode: 'DK',
   },
 ];
